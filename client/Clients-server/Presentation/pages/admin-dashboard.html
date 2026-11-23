@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — BA Connects</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="admin">
+  <div class="app-shell">
+
+    <!-- ============ FIXED DARK SIDEBAR ============ -->
+    <aside class="admin-side" aria-label="Admin navigation">
+      <div class="brand" style="cursor:default">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>BA Connects</span><span class="role-pill">Admin</span>
+      </div>
+      <p class="side-label">Management</p>
+      <nav>
+        <button class="side-link" data-tab="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="side-link" data-tab="users">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg>
+          <span>Users</span>
+        </button>
+        <button class="side-link" data-tab="experts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          <span>Expert Verification</span><span class="count" hidden>0</span>
+        </button>
+        <button class="side-link" data-tab="requests">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+          <span>Requests &amp; Projects</span>
+        </button>
+        <button class="side-link" data-tab="reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17.2v.1"/></svg>
+          <span>Reports &amp; Issues</span><span class="count" hidden>0</span>
+        </button>
+        <button class="side-link" data-tab="chats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.7A8 8 0 1 1 21 12Z"/></svg>
+          <span>Chat Review</span><span class="count" hidden>0</span>
+        </button>
+        <button class="side-link" data-tab="audit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Audit Log</span>
+        </button>
+        <button class="side-link" data-tab="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+      <div class="side-foot">BA Connects admin console<br>Signed in as administrator</div>
+    </aside>
+
+    <div class="admin-body">
+
+      <!-- ============ TOP HEADER ============ -->
+      <header class="admin-top">
+        <div>
+          <div class="crumb">Admin Portal</div>
+          <h1 id="view-title">Overview</h1>
+        </div>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode"></button>
+          <div class="user-chip"><span class="avatar" id="user-avatar"></span><span id="user-name"></span></div>
+          <button id="logout-btn" class="secondary-btn compact">Log Out</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <!-- ===== 1. OVERVIEW ===== -->
+        <section class="tab-panel" id="tab-overview">
+          <div class="page-head">
+            <div><p class="eyebrow">Platform Overview</p><h2>Admin Control Center</h2></div>
+          </div>
+          <div class="stat-grid" id="overview-stats"></div>
+          <div class="two-col" style="margin-bottom:14px">
+            <div class="panel"><h3 class="panel-title">Needs attention</h3><div id="attention"></div></div>
+            <div class="panel"><h3 class="panel-title">Service demand breakdown</h3><div class="bars" id="demand"></div></div>
+          </div>
+          <div class="panel"><h3 class="panel-title">Recent system activity</h3><div class="audit-list" id="recent-activity"></div></div>
+        </section>
+
+        <!-- ===== 2. USERS ===== -->
+        <section class="tab-panel" id="tab-users">
+          <div class="page-head">
+            <div><h2>User Management</h2><p class="sub">Search accounts, then suspend or reactivate clients and experts.</p></div>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="user-search" placeholder="Search name or email…" aria-label="Search users" />
+            <select id="user-role" aria-label="Filter by role">
+              <option value="all">All roles</option>
+              <option value="client">Clients</option>
+              <option value="professional">Experts</option>
+            </select>
+            <select id="user-status" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+          <div class="result-line" id="user-count"></div>
+          <div id="user-table"></div>
+        </section>
+
+        <!-- ===== 3. EXPERT VERIFICATION ===== -->
+        <section class="tab-panel" id="tab-experts">
+          <div class="page-head">
+            <div><h2>Expert Verification</h2><p class="sub">Review onboarding applications and approve or reject expert credentials.</p></div>
+          </div>
+          <div class="pills" id="expert-pills"></div>
+          <div class="list" id="expert-list"></div>
+        </section>
+
+        <!-- ===== 4. REQUESTS & PROJECTS ===== -->
+        <section class="tab-panel" id="tab-requests">
+          <div class="page-head">
+            <div><h2>Requests &amp; Projects</h2><p class="sub">Every client request on the platform and where it stands.</p></div>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="req-search" placeholder="Search title, client or expert…" aria-label="Search requests" />
+            <select id="req-status" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="accepted">Accepted</option>
+              <option value="completed">Completed</option>
+              <option value="declined">Declined</option>
+              <option value="withdrawn">Withdrawn</option>
+              <option value="cancelled">Cancelled (dissolved)</option>
+            </select>
+            <select id="req-service" aria-label="Filter by service"></select>
+          </div>
+          <div class="result-line" id="req-count"></div>
+          <div id="req-table"></div>
+        </section>
+
+        <!-- ===== 5. REPORTS & ISSUES ===== -->
+        <section class="tab-panel" id="tab-reports">
+          <div class="page-head">
+            <div><h2>Reports &amp; Issues</h2><p class="sub">Disputes raised by clients and experts.</p></div>
+          </div>
+          <div class="pills" id="report-pills"></div>
+          <div class="list" id="report-list"></div>
+        </section>
+
+        <!-- ===== 6. CHAT REVIEW ===== -->
+        <section class="tab-panel" id="tab-chats">
+          <div class="page-head">
+            <div><h2>Chat Review</h2><p class="sub">Workspace messages flagged for possible policy violations.</p></div>
+          </div>
+          <div class="pills" id="flag-pills"></div>
+          <div class="list" id="flag-list"></div>
+        </section>
+
+        <!-- ===== 7. AUDIT LOG ===== -->
+        <section class="tab-panel" id="tab-audit">
+          <div class="page-head">
+            <div><h2>Audit Log</h2><p class="sub">A record of important events across the platform.</p></div>
+            <button class="primary-btn" id="export-csv">Export CSV</button>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="audit-search" placeholder="Search events or people…" aria-label="Search audit log" />
+            <select id="audit-type" aria-label="Filter by event type"></select>
+          </div>
+          <div class="result-line" id="audit-count"></div>
+          <div id="audit-table"></div>
+        </section>
+
+        <!-- ===== 8. SETTINGS ===== -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="page-head">
+            <div><h2>Settings</h2><p class="sub">Manage service categories and broadcast announcements.</p></div>
+          </div>
+          <div class="settings-grid">
+            <div class="panel">
+              <h3 class="panel-title">Services management</h3>
+              <p class="modal-sub">Categories shown to clients and experts across the platform.</p>
+              <form class="add-row" id="service-form" style="margin-top:14px">
+                <input type="text" id="service-input" maxlength="60" placeholder="New service category…" aria-label="New service" />
+                <button class="primary-btn compact" type="submit">Add</button>
+              </form>
+              <div class="service-list" id="service-list"></div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title">Announcements</h3>
+              <form class="inline-form" id="announce-form">
+                <label class="field">Send to
+                  <select name="target">
+                    <option value="all">Everyone</option>
+                    <option value="client">Clients</option>
+                    <option value="professional">Experts</option>
+                  </select>
+                </label>
+                <label class="field">Message
+                  <textarea name="message" rows="4" required minlength="5" maxlength="500" placeholder="Write your announcement…"></textarea>
+                </label>
+                <button class="primary-btn" type="submit">Broadcast announcement</button>
+              </form>
+              <h4 style="margin:22px 0 8px;font-size:13px;font-weight:700">Recent announcements</h4>
+              <div id="announce-list"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+  <script src="../../Data/firebase.js"></script>
+  <script src="../../Data/repositories.js"></script>
+  <script src="../../Business/core.js"></script>
+  <script src="../../Business/auth.js"></script>
+  <script src="../../Business/requests.js"></script>
+  <script src="../../Business/users.js"></script>
+  <script src="../js/portal.js"></script>
+
+  <script>
+    /* =====================================================
+       ADMIN DASHBOARD
+       Live collections: users, requests, disputes, flags,
+       auditLogs, announcements, settings/services
+       ===================================================== */
+    const state = { users: [], requests: [], disputes: [], flags: [], logs: [], announcements: [] };
+    const ui = { expertFilter: "pending", reportFilter: "open", flagFilter: "open" };
+    let me = null, myProfile = null;
+
+    /* Toast used for every administrative action */
+    const adminToast = (message) => toast(message);
+
+    const TITLES = {
+      overview: "Overview", users: "Users", experts: "Expert Verification",
+      requests: "Requests & Projects", reports: "Reports & Issues",
+      chats: "Chat Review", audit: "Audit Log", settings: "Settings"
+    };
+    document.addEventListener("tabchange", (e) => {
+      $("#view-title").textContent = TITLES[e.detail] || "Admin";
+    });
+
+    initPortal({
+      role: "admin",
+      onReady(user, profile) {
+        me = user;
+        myProfile = profile;
+        const put = (key, sorter) => (list) => { state[key] = sorter ? sorter(list) : list; renderAll(); };
+        S.admin.watchUsers(put("users"), fail);
+        S.requests.watchAll(put("requests"), fail);
+        S.disputes.watchAll(put("disputes"), fail);
+        S.flags.watchAll(put("flags"), fail);
+        S.audit.watchAll(put("logs"), fail);
+        S.announcements.watchAll(put("announcements", (l) => l.sort(byNewest)), fail);
+        watchServices(() => { renderServices(); renderRequestFilter(); renderRequests(); });
+      }
+    });
+
+    /* ---------- helpers ---------- */
+    const dt = (ts) => { const d = toDate(ts); return d ? d.toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "Just now"; };
+    const listFrom = S.listFrom;
+    const verifStatus = S.profiles.verifStatus;
+    const experts = () => S.admin.experts(state.users);
+    const pendingExperts = () => S.admin.pendingExperts(state.users);
+    const openDisputes = () => state.disputes.filter((d) => d.status === "open");
+    const openFlags = () => state.flags.filter((f) => f.status === "open");
+    const reqOf = (id) => state.requests.find((r) => r.id === id);
+
+    function pillsHtml(options, active, attr, counts) {
+      return options.map(([key, label]) =>
+        `<button class="pill ${active === key ? "active" : ""}" ${attr}="${key}">${label} <small>${counts(key)}</small></button>`).join("");
+    }
+
+    function renderAll() {
+      renderOverview(); renderUsers(); renderExperts(); renderRequestFilter(); renderRequests();
+      renderReports(); renderFlags(); renderAudit(); renderAnnouncements();
+      setBadge("experts", pendingExperts().length);
+      setBadge("reports", openDisputes().length);
+      setBadge("chats", openFlags().length);
+    }
+
+    /* ---------- 1. OVERVIEW ---------- */
+    function renderOverview() {
+      const clients = state.users.filter((u) => u.role === "client").length;
+      const pros = experts().length;
+      const active = state.requests.filter((r) => r.status === "accepted").length;
+      $("#overview-stats").innerHTML = `
+        <div class="stat-card"><div class="label">Total clients</div><div class="value">${clients}</div></div>
+        <div class="stat-card"><div class="label">Total experts</div><div class="value">${pros}</div><div class="hint">${pendingExperts().length} awaiting verification</div></div>
+        <div class="stat-card"><div class="label">Total requests</div><div class="value">${state.requests.length}</div><div class="hint">${state.requests.filter((r) => r.status === "pending").length} pending</div></div>
+        <div class="stat-card"><div class="label">Active workspaces</div><div class="value">${active}</div><div class="hint">${state.requests.filter((r) => r.status === "completed").length} completed</div></div>`;
+
+      const items = [];
+      const pe = pendingExperts().length, d = openDisputes().length, f = openFlags().length;
+      const sus = state.users.filter((u) => u.status === "suspended").length;
+      if (pe) items.push(`<button class="attn" data-goto="experts"><b>${pe}</b> ${plural(pe, "expert application").replace(/^\d+ /, "")} awaiting approval</button>`);
+      if (d) items.push(`<button class="attn" data-goto="reports"><b>${d}</b> open ${d === 1 ? "dispute" : "disputes"} to review</button>`);
+      if (f) items.push(`<button class="attn" data-goto="chats"><b>${f}</b> flagged ${f === 1 ? "message" : "messages"} to review</button>`);
+      if (sus) items.push(`<button class="attn" data-goto="users"><b>${sus}</b> suspended ${sus === 1 ? "account" : "accounts"}</button>`);
+      $("#attention").innerHTML = items.join("") || `<p class="modal-sub">Everything looks healthy.</p>`;
+
+      const rows = S.admin.demandBreakdown(state.requests, 8);
+      const max = rows.length ? rows[0][1] : 1;
+      $("#demand").innerHTML = rows.length
+        ? rows.map(([name, n]) => `<div class="bar-row"><span title="${esc(name)}">${esc(name)}</span><div class="bar-track"><i style="width:${Math.round((n / max) * 100)}%"></i></div><b>${n}</b></div>`).join("")
+        : `<p class="modal-sub">No requests yet.</p>`;
+
+      $("#recent-activity").innerHTML = state.logs.length
+        ? state.logs.slice(0, 8).map(auditRow).join("")
+        : `<p class="modal-sub">No activity recorded yet.</p>`;
+    }
+    const auditRow = (l) => `<div class="audit-row"><span class="feed-dot" style="margin-top:6px"></span><div>${esc(l.text)}<small>${esc(l.actorName || "System")} · ${esc(l.type || "event")}</small></div><small>${dt(l.createdAt)}</small></div>`;
+
+    /* ---------- 2. USERS ---------- */
+    function renderUsers() {
+      const q = $("#user-search").value.trim().toLowerCase();
+      const role = $("#user-role").value, status = $("#user-status").value;
+      const users = S.admin.filterUsers(state.users, { q, role, status });
+
+      $("#user-count").innerHTML = `<span>Showing <b>${users.length}</b> of ${state.users.length} users</span>`;
+      $("#user-table").innerHTML = users.length
+        ? `<div class="table-wrap"><table>
+            <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Status</th><th class="num">Actions</th></tr></thead>
+            <tbody>${users.map((u) => {
+              const suspended = u.status === "suspended";
+              return `<tr>
+                <td><b>${esc(u.fullName)}</b><small>Joined ${fmtDate(u.createdAt)}</small></td>
+                <td>${u.role === "professional" ? "Expert" : esc(u.role[0].toUpperCase() + u.role.slice(1))}</td>
+                <td>${esc(u.email)}</td>
+                <td>${badge(suspended ? "suspended" : "active")}</td>
+                <td class="num"><div class="row-actions">
+                  ${u.role === "admin" || u.id === me.uid ? `<span class="badge muted">Protected</span>`
+                    : `<button class="secondary-btn sm ${suspended ? "" : "danger"}" data-act="suspend" data-id="${esc(u.id)}">${suspended ? "Activate" : "Suspend"}</button>`}
+                </div></td></tr>`;
+            }).join("")}</tbody></table></div>`
+        : `<div class="empty"><strong>No users found</strong>Try a different search or filter.</div>`;
+    }
+    ["input", "change"].forEach((ev) => {
+      $("#user-search").addEventListener("input", renderUsers);
+      $("#user-role").addEventListener("change", renderUsers);
+      $("#user-status").addEventListener("change", renderUsers);
+    });
+
+    async function toggleSuspend(id, btn) {
+      const u = state.users.find((x) => x.id === id);
+      if (!u) return;
+      const suspending = u.status !== "suspended";
+      if (suspending && !(await confirmDialog({
+        title: `Suspend ${u.fullName}?`,
+        message: "They will be signed out and unable to log in until you reactivate their account.",
+        confirmLabel: "Suspend account", icon: "warn"
+      }))) return;
+      try {
+        await withBusy(btn, "…", () => S.admin.toggleSuspend(u));
+        adminToast(suspending ? `${u.fullName} suspended.` : `${u.fullName} reactivated.`);
+      } catch (err) { fail(err); }
+    }
+
+    /* ---------- 3. EXPERT VERIFICATION ---------- */
+    const EXPERT_FILTERS = [["pending", "Pending"], ["approved", "Approved"], ["rejected", "Rejected"], ["all", "All"]];
+
+    function renderExperts() {
+      const all = experts();
+      $("#expert-pills").innerHTML = pillsHtml(EXPERT_FILTERS, ui.expertFilter, "data-expert-filter",
+        (k) => k === "all" ? all.length : all.filter((u) => verifStatus(u) === k).length);
+
+      const list = all.filter((u) => ui.expertFilter === "all" || verifStatus(u) === ui.expertFilter);
+      $("#expert-list").innerHTML = list.length ? list.map((u) => {
+        const vs = verifStatus(u);
+        const actions = [];
+        if (vs !== "approved") actions.push(`<button class="primary-btn sm" data-act="approve" data-id="${esc(u.id)}">Approve</button>`);
+        if (vs !== "rejected") actions.push(`<button class="secondary-btn sm danger" data-act="reject" data-id="${esc(u.id)}">${vs === "approved" ? "Revoke" : "Reject"}</button>`);
+        return `
+          <article class="item">
+            <div class="item-top">
+              <div><div class="item-tags">${badge(vs)}${u.status === "suspended" ? badge("suspended") : ""}</div><h3>${esc(u.fullName)}</h3></div>
+              <div class="meta"><span>Applied <b>${fmtDate(u.createdAt)}</b></span></div>
+            </div>
+            <p>${esc(u.headline || "No headline provided yet.")}</p>
+            <div class="cred-grid">
+              <div><span>Email</span><b>${esc(u.email || "—")}</b></div>
+              <div><span>Phone</span><b>${esc(u.phone || "—")}</b></div>
+              <div><span>Experience</span><b>${u.experience !== undefined && u.experience !== "" ? esc(u.experience) + " yrs" : "—"}</b></div>
+              <div><span>Hourly rate</span><b>${u.hourlyRate ? money(u.hourlyRate) : "—"}</b></div>
+              <div><span>Certifications</span><b>${esc(u.certifications || "—")}</b></div>
+              <div><span>Services</span><b>${esc(listFrom(u.services).join(", ") || "—")}</b></div>
+              <div><span>Skills &amp; tools</span><b>${esc(listFrom(u.skills).join(", ") || "—")}</b></div>
+            </div>
+            ${u.bio ? `<div class="msg-quote">${esc(u.bio)}</div>` : ""}
+            ${vs === "rejected" && u.rejectionNote ? `<div class="notice bad"><b>Rejection note:</b> ${esc(u.rejectionNote)}</div>` : ""}
+            ${actions.length ? `<div class="item-foot"><span></span><div class="actions">${actions.join("")}</div></div>` : ""}
+          </article>`;
+      }).join("")
+      : `<div class="empty"><strong>${ui.expertFilter === "pending" ? "No pending applications" : "Nothing here"}</strong>Expert applications will appear in this queue.</div>`;
+    }
+
+    async function approveExpert(id, btn) {
+      const u = state.users.find((x) => x.id === id);
+      if (!u) return;
+      try {
+        await withBusy(btn, "…", () => S.admin.approveExpert(u));
+        adminToast(`${u.fullName} approved.`);
+      } catch (err) { fail(err); }
+    }
+
+    function openRejectModal(id) {
+      const u = state.users.find((x) => x.id === id);
+      if (!u) return;
+      const body = openModal({
+        eyebrow: "Expert verification",
+        title: `${verifStatus(u) === "approved" ? "Revoke" : "Reject"} ${u.fullName}`,
+        body: `
+          <p class="modal-sub">The expert will no longer appear in the directory. Add a note so they know what to fix.</p>
+          <form id="reject-form">
+            <label>Note to expert
+              <textarea name="note" rows="4" maxlength="500" placeholder="e.g., Please add a verifiable certification."></textarea>
+            </label>
+            <div class="modal-actions">
+              <button class="secondary-btn" type="button" id="reject-cancel">Cancel</button>
+              <button class="primary-btn" type="submit">Confirm</button>
+            </div>
+          </form>`
+      });
+      $("#reject-cancel", body).addEventListener("click", closeModal);
+      $("#reject-form", body).addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const note = new FormData(e.target).get("note").toString().trim();
+        try {
+          await withBusy($("button[type=submit]", e.target), "Saving…", () => S.admin.rejectExpert(u, note));
+          closeModal();
+          adminToast(`${u.fullName} rejected.`);
+        } catch (err) { fail(err); }
+      });
+    }
+
+    /* ---------- 4. REQUESTS & PROJECTS ---------- */
+    function renderRequestFilter() {
+      const sel = $("#req-service");
+      const prev = sel.value || "all";
+      const names = [...new Set([...SERVICES, ...state.requests.map((r) => r.service).filter(Boolean)])];
+      sel.innerHTML = `<option value="all">All services</option>` + names.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+      sel.value = names.includes(prev) ? prev : "all";
+    }
+
+    function renderRequests() {
+      const q = $("#req-search").value.trim().toLowerCase();
+      const status = $("#req-status").value, service = $("#req-service").value || "all";
+      const list = S.admin.filterRequests(state.requests, { q, status, service });
+
+      $("#req-count").innerHTML = `<span>Showing <b>${list.length}</b> of ${state.requests.length} requests</span>`;
+      $("#req-table").innerHTML = list.length
+        ? `<div class="table-wrap"><table>
+            <thead><tr><th>Request</th><th>Client</th><th>Expert</th><th>Service</th><th>Date</th><th>Status</th><th class="num">Actions</th></tr></thead>
+            <tbody>${list.map((r) => `<tr>
+              <td><b>${esc(r.title)}</b></td>
+              <td>${esc(r.clientName)}</td>
+              <td>${esc(r.professionalName || "—")}</td>
+              <td>${esc(r.service)}</td>
+              <td>${fmtDate(r.createdAt)}</td>
+              <td>${badge(r.status)}${state.disputes.some((d) => d.requestId === r.id && d.status === "open") ? " " + badge("disputed") : ""}</td>
+              <td class="num"><div class="row-actions">
+                <button class="secondary-btn sm" data-act="details" data-id="${esc(r.id)}">Details</button>
+                ${["accepted", "completed"].includes(r.status) ? `<button class="secondary-btn sm" data-act="chat" data-id="${esc(r.id)}">Chat</button>` : ""}
+              </div></td></tr>`).join("")}
+            </tbody></table></div>`
+        : `<div class="empty"><strong>No requests found</strong>Try a different search or filter.</div>`;
+    }
+    $("#req-search").addEventListener("input", renderRequests);
+    $("#req-status").addEventListener("change", renderRequests);
+    $("#req-service").addEventListener("change", renderRequests);
+
+    function openRequestDetails(id) {
+      const r = reqOf(id);
+      if (!r) return;
+      openModal({
+        eyebrow: "Request details",
+        title: r.title,
+        wide: true,
+        body: `
+          <div class="item-tags" style="margin-top:12px"><span class="tag">${esc(r.service)}</span>${badge(r.status === "accepted" ? "active" : r.status)}</div>
+          <div class="cred-grid">
+            <div><span>Client</span><b>${esc(r.clientName)}</b></div>
+            <div><span>Client email</span><b>${esc(r.clientEmail || "—")}</b></div>
+            <div><span>Expert</span><b>${esc(r.professionalName || "—")}</b></div>
+            <div><span>Sent</span><b>${dt(r.createdAt)}</b></div>
+            ${r.acceptedAt ? `<div><span>Accepted</span><b>${dt(r.acceptedAt)}</b></div>` : ""}
+            ${r.completedAt ? `<div><span>Completed</span><b>${dt(r.completedAt)}</b></div>` : ""}
+          </div>
+          <div class="msg-quote">${esc(r.message)}</div>
+          ${["accepted", "completed"].includes(r.status) ? stepperHtml(r.status === "completed" ? 3 : Number(r.stage) || 0) : ""}
+          ${r.declineNote ? `<div class="notice bad"><b>Decline note:</b> ${esc(r.declineNote)}</div>` : ""}`
+      });
+    }
+
+    /* ---------- 5. REPORTS & ISSUES ---------- */
+    const REPORT_FILTERS = [["open", "Open"], ["resolved", "Resolved"], ["all", "All"]];
+
+    function renderReports() {
+      $("#report-pills").innerHTML = pillsHtml(REPORT_FILTERS, ui.reportFilter, "data-report-filter",
+        (k) => k === "all" ? state.disputes.length : state.disputes.filter((d) => d.status === k).length);
+      const list = state.disputes.filter((d) => ui.reportFilter === "all" || d.status === ui.reportFilter);
+      $("#report-list").innerHTML = list.length
+        ? list.map((d) => `
+            <article class="item">
+              <div class="item-top">
+                <div><div class="item-tags">${badge(d.status)}<span class="tag">Raised by ${esc(d.raisedByRole)}</span>${d.type === "dissolve" ? `<span class="tag">Dissolve disagreement</span>` : ""}</div><h3>${esc(d.projectTitle)}</h3></div>
+                <div class="meta"><span>${dt(d.createdAt)}</span></div>
+              </div>
+              <p>${esc(d.reason)}</p>
+              ${d.type === "dissolve" ? `<div class="notice warn"><b>${esc(d.dissolveRequestedBy || "One party")}</b> asked to dissolve${d.dissolveReason ? `: “${esc(d.dissolveReason)}”` : "."} The other side did not agree (${esc(d.dissolveStatus || "pending")}).</div>` : ""}
+              <div class="meta"><span>Raised by <b>${esc(d.raisedByName)}</b></span><span>Client <b>${esc(d.clientName)}</b></span><span>Expert <b>${esc(d.professionalName || "—")}</b></span></div>
+              ${d.status === "resolved" ? `<div class="notice"><b>Resolution:</b> ${esc(d.resolution)}</div>` : ""}
+              <div class="item-foot"><span></span><div class="actions">
+                <button class="secondary-btn sm" data-act="dispute-chat" data-id="${esc(d.id)}">View chat</button>
+                ${(() => { const rq = state.requests.find((x) => x.id === d.requestId); return rq && rq.status === "accepted" ? `<button class="secondary-btn sm danger" data-act="dissolve-project" data-id="${esc(d.id)}">Dissolve project</button>` : ""; })()}
+                ${d.status === "open" ? `<button class="primary-btn sm" data-act="resolve" data-id="${esc(d.id)}">Resolve</button>` : ""}
+              </div></div>
+            </article>`).join("")
+        : `<div class="empty"><strong>No ${ui.reportFilter === "all" ? "" : ui.reportFilter + " "}reports</strong>Nothing to review right now.</div>`;
+    }
+
+    function openResolveModal(id, opts = {}) {
+      const d = state.disputes.find((x) => x.id === id);
+      if (!d) return;
+      const linked = state.requests.find((x) => x.id === d.requestId);
+      const canDissolve = S.disputes.canDissolve(d, linked);
+      const body = openModal({
+        eyebrow: "Resolve dispute",
+        title: d.projectTitle,
+        wide: true,
+        body: `
+          <p class="modal-sub"><b>${esc(d.raisedByName)}</b> wrote:</p>
+          <div class="notice warn">${esc(d.reason)}</div>
+          ${d.type === "dissolve" ? `<div class="notice"><b>Dissolve request by ${esc(d.dissolveRequestedBy || "one party")}:</b> ${esc(d.dissolveReason || "no reason given")}</div>` : ""}
+          <form id="resolve-form">
+            <label>Resolution note (visible to both parties in the workspace chat)
+              <textarea name="resolution" rows="4" required minlength="5" maxlength="2000" placeholder="Explain your decision…"></textarea>
+            </label>
+            ${canDissolve ? `<label>Decision for this project
+              <select name="decision">
+                <option value="keep" ${opts.dissolve ? "" : "selected"}>Keep the project active</option>
+                <option value="dissolve" ${opts.dissolve ? "selected" : ""}>Dissolve the project (cancel it for both parties)</option>
+              </select>
+            </label>` : ""}
+            <button class="primary-btn" type="submit">Resolve dispute</button>
+          </form>`
+      });
+      $("#resolve-form", body).addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const resolution = fd.get("resolution").toString().trim();
+        const cancelProject = canDissolve && fd.get("decision") === "dissolve";
+        try {
+          await withBusy($("button[type=submit]", e.target), "Saving…", () => S.disputes.resolve(d, { resolution, cancelProject }, myProfile));
+          closeModal();
+          adminToast("Dispute resolved. Both parties were notified.");
+        } catch (err) { fail(err); }
+      });
+    }
+
+    /** Admin dissolves a project from a report. Open report: goes through the Resolve form. Already-resolved report: dissolves directly. */
+    async function dissolveProject(id, btn) {
+      const d = state.disputes.find((x) => x.id === id);
+      if (!d || !d.requestId) return adminToast("This report isn't linked to a project.");
+      if (d.status === "open") return openResolveModal(id, { dissolve: true });
+      if (!(await confirmDialog({
+        title: "Dissolve this project?",
+        message: `“${d.projectTitle}” will be cancelled for ${d.clientName} and ${d.professionalName || "the expert"}. This can't be undone.`,
+        confirmLabel: "Dissolve project", icon: "warn"
+      }))) return;
+      try {
+        await withBusy(btn, "…", () => S.disputes.dissolveProject(d, myProfile));
+        adminToast("Project dissolved. Both parties were notified.");
+      } catch (err) { fail(err); }
+    }
+
+    /* ---------- 6. CHAT REVIEW ---------- */
+    const FLAG_FILTERS = [["open", "Open"], ["resolved", "Reviewed"], ["dismissed", "Dismissed"], ["all", "All"]];
+
+    function renderFlags() {
+      $("#flag-pills").innerHTML = pillsHtml(FLAG_FILTERS, ui.flagFilter, "data-flag-filter",
+        (k) => k === "all" ? state.flags.length : state.flags.filter((f) => f.status === k).length);
+      const list = state.flags.filter((f) => ui.flagFilter === "all" || f.status === ui.flagFilter);
+      $("#flag-list").innerHTML = list.length
+        ? list.map((f) => `
+            <article class="item">
+              <div class="item-top">
+                <div><div class="item-tags">${badge(f.status)}</div><h3>${esc(f.requestTitle)}</h3></div>
+                <div class="meta"><span>${dt(f.createdAt)}</span></div>
+              </div>
+              <div class="msg-quote">${esc(f.messageText)}</div>
+              <div class="meta" style="margin-top:12px"><span>Sent by <b>${esc(f.senderName)}</b></span><span>Reported by <b>${esc(f.flaggedByName)}</b></span></div>
+              <div class="notice warn"><b>Reason:</b> ${esc(f.reason)}</div>
+              <div class="item-foot"><span></span><div class="actions">
+                <button class="secondary-btn sm" data-act="flag-chat" data-id="${esc(f.id)}">View in chat</button>
+                ${f.status === "open" ? `
+                  <button class="secondary-btn sm danger" data-act="flag-suspend" data-id="${esc(f.id)}">Suspend sender</button>
+                  <button class="secondary-btn sm" data-act="flag-dismiss" data-id="${esc(f.id)}">Dismiss</button>
+                  <button class="primary-btn sm" data-act="flag-resolve" data-id="${esc(f.id)}">Mark reviewed</button>` : ""}
+              </div></div>
+            </article>`).join("")
+        : `<div class="empty"><strong>No flagged messages</strong>Reported chat messages will appear here for review.</div>`;
+    }
+
+    async function setFlagStatus(id, status, btn) {
+      const f = state.flags.find((x) => x.id === id);
+      if (!f) return;
+      try {
+        await withBusy(btn, "…", () => S.flags.setStatus(f, status));
+        adminToast(status === "dismissed" ? "Report dismissed." : "Marked as reviewed.");
+      } catch (err) { fail(err); }
+    }
+
+    async function suspendFlagSender(id, btn) {
+      const f = state.flags.find((x) => x.id === id);
+      const u = f && state.users.find((x) => x.id === f.senderId);
+      if (!f || !u) { adminToast("Sender account not found."); return; }
+      if (u.role === "admin") { adminToast("Admin accounts can't be suspended."); return; }
+      if (!(await confirmDialog({
+        title: `Suspend ${u.fullName}?`,
+        message: "This suspends the sender's account and marks the report as reviewed.",
+        confirmLabel: "Suspend sender", icon: "warn"
+      }))) return;
+      try {
+        await withBusy(btn, "…", () => S.flags.suspendSender(f, u));
+        adminToast(`${u.fullName} suspended.`);
+      } catch (err) { fail(err); }
+    }
+
+    function transcriptFor(requestId, fallback) {
+      return reqOf(requestId) || { id: requestId, title: fallback.title, clientName: fallback.clientName, professionalName: fallback.professionalName };
+    }
+
+    /* ---------- 7. AUDIT LOG ---------- */
+    function filteredLogs() {
+      return S.audit.filter(state.logs, { q: $("#audit-search").value, type: $("#audit-type").value || "all" });
+    }
+
+    function renderAudit() {
+      const sel = $("#audit-type");
+      const prev = sel.value || "all";
+      const types = [...new Set(state.logs.map((l) => l.type).filter(Boolean))].sort();
+      sel.innerHTML = `<option value="all">All event types</option>` + types.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      sel.value = types.includes(prev) ? prev : "all";
+
+      const list = filteredLogs();
+      $("#audit-count").innerHTML = `<span>Showing <b>${Math.min(list.length, 300)}</b> of ${list.length} events</span>`;
+      $("#audit-table").innerHTML = list.length
+        ? `<div class="table-wrap"><table>
+            <thead><tr><th>Date</th><th>Type</th><th>Actor</th><th>Event</th></tr></thead>
+            <tbody>${list.slice(0, 300).map((l) => `<tr>
+              <td style="white-space:nowrap">${dt(l.createdAt)}</td>
+              <td><span class="tag">${esc(l.type || "event")}</span></td>
+              <td>${esc(l.actorName || "System")}<small>${esc(l.actorRole || "")}</small></td>
+              <td>${esc(l.text)}</td></tr>`).join("")}
+            </tbody></table></div>`
+        : `<div class="empty"><strong>No events found</strong>Try a different search or filter.</div>`;
+    }
+    $("#audit-search").addEventListener("input", renderAudit);
+    $("#audit-type").addEventListener("change", renderAudit);
+
+    function exportCsv() {
+      const list = filteredLogs();
+      if (!list.length) { adminToast("There are no events to export."); return; }
+      const csv = S.audit.toCsv(list, dt);
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ba-connects-audit-log-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      S.audit.log("export", `Admin exported ${list.length} audit log ${list.length === 1 ? "event" : "events"} to CSV`);
+      adminToast(`Exported ${list.length} events.`);
+    }
+    $("#export-csv").addEventListener("click", exportCsv);
+
+    /* ---------- 8. SETTINGS ---------- */
+    function renderServices() {
+      $("#service-list").innerHTML = SERVICES.map((s) =>
+        `<span class="service-chip">${esc(s)}<button type="button" data-act="remove-service" data-name="${esc(s)}" aria-label="Remove ${esc(s)}">×</button></span>`).join("");
+    }
+
+    
+    $("#service-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = $("#service-input");
+      const raw = input.value;
+      try {
+        const name = await withBusy($("button[type=submit]", e.target), "Adding…", () => S.catalog.add(raw));
+        input.value = "";
+        adminToast(`“${name}” added.`);
+      } catch (err) { fail(err); }
+    });
+
+    async function removeService(name) {
+      if (SERVICES.length <= 1) { adminToast("At least one service must remain."); return; }
+      if (!(await confirmDialog({
+        title: `Remove “${name}”?`,
+        message: "It will no longer be offered to clients or experts. Existing requests keep their service label.",
+        confirmLabel: "Remove service", icon: "trash"
+      }))) return;
+      try {
+        await S.catalog.remove(name);
+        adminToast(`“${name}” removed.`);
+      } catch (err) { fail(err); }
+    }
+
+    const TARGET_LABEL = { all: "Everyone", client: "Clients", professional: "Experts" };
+
+    function renderAnnouncements() {
+      $("#announce-list").innerHTML = state.announcements.length
+        ? state.announcements.slice(0, 6).map((a) => `
+            <div class="audit-row">
+              <span class="feed-dot" style="margin-top:6px"></span>
+              <div>${esc(a.message)}<small>To ${esc(TARGET_LABEL[a.target] || a.target)} · ${dt(a.createdAt)}</small></div>
+              <button class="secondary-btn sm danger" data-act="delete-announcement" data-id="${esc(a.id)}">Delete</button>
+            </div>`).join("")
+        : `<p class="modal-sub">No announcements sent yet.</p>`;
+    }
+
+    $("#announce-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const target = fd.get("target").toString();
+      const message = fd.get("message").toString().trim();
+      if (message.length < 5) { adminToast("Write a longer message."); return; }
+      try {
+        await withBusy($("button[type=submit]", e.target), "Sending…", () => S.admin.announce(target, message, myProfile));
+        e.target.reset();
+        adminToast(`Announcement sent to ${TARGET_LABEL[target].toLowerCase()}.`);
+      } catch (err) { fail(err); }
+    });
+
+    async function deleteAnnouncement(id) {
+      if (!(await confirmDialog({
+        title: "Delete this announcement?",
+        message: "It will be removed from everyone's notifications. This can't be undone.",
+        confirmLabel: "Delete", icon: "trash"
+      }))) return;
+      try {
+        await S.admin.deleteAnnouncement(id);
+        adminToast("Announcement deleted.");
+      } catch (err) { fail(err); }
+    }
+
+    /* ---------- CLICK ROUTER ---------- */
+    document.addEventListener("click", (e) => {
+      const t = e.target;
+      const ef = t.closest("[data-expert-filter]");
+      if (ef) { ui.expertFilter = ef.dataset.expertFilter; return renderExperts(); }
+      const rf = t.closest("[data-report-filter]");
+      if (rf) { ui.reportFilter = rf.dataset.reportFilter; return renderReports(); }
+      const ff = t.closest("[data-flag-filter]");
+      if (ff) { ui.flagFilter = ff.dataset.flagFilter; return renderFlags(); }
+
+      const btn = t.closest("[data-act]");
+      if (!btn) return;
+      const { act, id, name } = btn.dataset;
+      const dispute = () => state.disputes.find((d) => d.id === id);
+      const flag = () => state.flags.find((f) => f.id === id);
+
+      if (act === "suspend") toggleSuspend(id, btn);
+      if (act === "approve") approveExpert(id, btn);
+      if (act === "reject") openRejectModal(id);
+      if (act === "details") openRequestDetails(id);
+      if (act === "chat") { const r = reqOf(id); if (r) openTranscript(r); }
+      if (act === "resolve") openResolveModal(id);
+      if (act === "dissolve-project") dissolveProject(id, btn);
+      if (act === "dispute-chat") {
+        const d = dispute();
+        if (d && d.requestId) openTranscript(transcriptFor(d.requestId, { title: d.projectTitle, clientName: d.clientName, professionalName: d.professionalName }));
+        else adminToast("This report isn't linked to a workspace.");
+      }
+      if (act === "flag-chat") {
+        const f = flag();
+        if (f) openTranscript(transcriptFor(f.requestId, { title: f.requestTitle, clientName: "", professionalName: "" }), { highlight: f.messageId });
+      }
+      if (act === "flag-dismiss") setFlagStatus(id, "dismissed", btn);
+      if (act === "flag-resolve") setFlagStatus(id, "resolved", btn);
+      if (act === "flag-suspend") suspendFlagSender(id, btn);
+      if (act === "remove-service") removeService(name);
+      if (act === "delete-announcement") deleteAnnouncement(id);
+    });
+  </script>
+</body>
+</html>

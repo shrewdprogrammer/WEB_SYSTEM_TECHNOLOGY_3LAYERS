@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta
+      name="description"
+      content="Connect with trusted Business Analytics professionals and turn your data into measurable progress."
+    />
+    <title>BA Connects — Business Analytics Experts</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="../css/styles.css" />
+    <style>
+      /* More intense AOS motion (starting positions only) */
+      [data-aos="fade-up"]:not(.aos-animate)    { transform: translate3d(0, 160px, 0) scale(0.92); }
+      [data-aos="fade-down"]:not(.aos-animate)  { transform: translate3d(0, -160px, 0) scale(0.92); }
+      [data-aos="fade-left"]:not(.aos-animate)  { transform: translate3d(160px, 0, 0) scale(0.92); }
+      [data-aos="fade-right"]:not(.aos-animate) { transform: translate3d(-160px, 0, 0) scale(0.92); }
+    </style>
+
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <!-- ============ HEADER ============ -->
+      <header class="site-header">
+        <div class="nav-wrap">
+          <button class="brand" id="brand-home" aria-label="BA Connects home">
+            <span class="brand-mark"><span></span><span></span><span></span></span>
+            <span>BA Connects</span>
+          </button>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <button data-scroll="services">Services</button>
+            <button data-scroll="how-it-works">How It Works</button>
+            <button data-scroll="about">About Us</button>
+          </nav>
+
+          <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode"></button>
+            <button class="sign-in desktop-action" data-auth="signin">Sign In</button>
+            <button class="primary-btn compact desktop-action" data-auth="signup">Sign Up</button>
+            <button class="menu-button" id="menu-button" aria-expanded="false" aria-label="Toggle menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+          <button data-scroll="services">Services</button>
+          <button data-scroll="how-it-works">How It Works</button>
+          <button data-scroll="about">About Us</button>
+          <div>
+            <button data-auth="signin">Sign In</button>
+            <button class="mobile-signup" data-auth="signup">Sign Up</button>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <!-- ============ HERO ============ -->
+        <section class="hero">
+          <div class="hero-glow"></div>
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow" data-aos="fade-down">Professional Business Analytics</p>
+              <h1 data-aos="fade-up" data-aos-delay="100">
+                Transform your data.<br />
+                <span>Connect with experts.</span>
+              </h1>
+              <p class="hero-lead" data-aos="fade-up" data-aos-delay="200">
+                From messy spreadsheets to strategic decisions, find trusted Business Analytics
+                professionals who can turn your data into measurable progress.
+              </p>
+              <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+                <button class="primary-btn" data-auth="signup">
+                  Get Started <span class="arrow-slot"></span>
+                </button>
+                <button class="secondary-btn" data-scroll="services">Explore Services</button>
+              </div>
+              <div class="trust-row" data-aos="fade" data-aos-delay="450">
+                <span><b>12+</b> BA services</span>
+                <span><b>Vetted</b> professionals</span>
+                <span><b>Secure</b> workspace</span>
+              </div>
+            </div>
+
+            <div class="finder-card" data-aos="fade-left" data-aos-delay="200">
+              <div class="finder-heading">
+                <div>
+                  <p>Service directory</p>
+                  <h2>Find the right expertise</h2>
+                </div>
+                <span id="service-count">12 services</span>
+              </div>
+
+              <label class="search-box">
+                <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m16 16 4 4"></path>
+                </svg>
+                <input
+                  id="service-search"
+                  type="text"
+                  placeholder="Search analytics services, tools, or goals..."
+                  autocomplete="off"
+                />
+                <button type="button" id="clear-search" aria-label="Clear search" hidden>×</button>
+              </label>
+
+              <div class="quick-results" id="quick-results" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SERVICES ============ -->
+        <section id="services" class="services-section">
+          <div class="container">
+            <div class="section-heading" data-aos="fade-up">
+              <p class="eyebrow">What we can help with</p>
+              <h2>Business Analytics expertise, all in one place</h2>
+              <p>
+                Explore specialized services for every stage of your analytics journey—from
+                preparing raw data to making confident strategic decisions.
+              </p>
+            </div>
+            <!-- Cards are rendered by script.js; AOS attributes are added in the init script below -->
+            <div class="service-grid" id="service-grid"></div>
+          </div>
+        </section>
+
+        <!-- ============ HOW IT WORKS ============ -->
+        <section id="how-it-works" class="how-section">
+          <div class="container how-inner">
+            <div class="section-heading" data-aos="fade-up">
+              <p class="eyebrow">Simple, guided, transparent</p>
+              <h2>How BA Connects works</h2>
+              <p>Go from an analytics challenge to a successful outcome with clear support at every step.</p>
+            </div>
+
+            <!-- Steps are rendered by script.js; AOS attributes are added in the init script below -->
+            <div class="steps" id="steps"></div>
+
+            <div class="how-cta" data-aos="fade-up">
+              <div>
+                <strong>Ready to turn data into your next advantage?</strong>
+                <span>Finding the right analytics expertise starts here.</span>
+              </div>
+              <button class="primary-btn" data-auth="signup">
+                Start your project <span class="arrow-slot"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ABOUT ============ -->
+        <section id="about" class="about-section">
+          <div class="container about-grid">
+            <div data-aos="fade-right">
+              <p class="eyebrow">About BA Connects</p>
+              <h2>Making expert analytics accessible</h2>
+              <p>
+                Powerful Business Analytics should not be limited to organizations with massive teams
+                and budgets. BA Connects bridges the gap between businesses with real data challenges
+                and professionals with the skills to solve them.
+              </p>
+              <p>
+                Our platform is built around clarity, trusted expertise, and productive
+                collaboration—so every project can move from question to insight with confidence.
+              </p>
+            </div>
+            <div class="values-panel" data-aos="fade-left" data-aos-delay="150">
+              <div>
+                <strong>Clarity first</strong>
+                <span>Well-defined needs and transparent project steps.</span>
+              </div>
+              <div>
+                <strong>Trusted expertise</strong>
+                <span>Professionals selected for relevant skills and experience.</span>
+              </div>
+              <div>
+                <strong>Better outcomes</strong>
+                <span>Analytics work focused on real business impact.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ============ FOOTER ============ -->
+      <footer>
+        <div class="container footer-inner" data-aos="fade">
+          <div class="brand footer-brand">
+            <span class="brand-mark"><span></span><span></span><span></span></span>
+            <span>BA Connects</span>
+          </div>
+          <span>© 2026 PNR - BA Connects. All rights reserved.</span>
+        </div>
+      </footer>
+
+      <!-- ============ AUTH MODAL ============ -->
+      <div class="modal-backdrop" id="modal-backdrop" hidden>
+        <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+          <p class="eyebrow" id="modal-eyebrow"></p>
+          <h2 id="modal-title"></h2>
+          <p id="modal-subtitle"></p>
+
+          <form id="auth-form">
+            <fieldset class="role-field" id="role-field" hidden>
+              <legend>I am joining as a…</legend>
+              <div class="role-options">
+                <label class="role-option">
+                  <input type="radio" name="role" value="client" checked />
+                  <span class="role-card">
+                    <strong>Client</strong>
+                    <small>Looking for an expert</small>
+                  </span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="role" value="professional" />
+                  <span class="role-card">
+                    <strong>Professional</strong>
+                    <small>Offering services</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <label id="name-field">
+              Full name
+              <input type="text" id="full-name" name="fullName" placeholder="Your name" />
+            </label>
+            <label>
+              Email address
+              <input type="email" name="email" required placeholder="you@company.com" />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" required minlength="8" placeholder="At least 8 characters" />
+            </label>
+            <button class="primary-btn" type="submit">
+              <span id="submit-label"></span> <span class="arrow-slot"></span>
+            </button>
+          </form>
+
+          <button class="switch-auth" id="switch-auth" type="button"></button>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" role="status" hidden></div>
+    </div>
+
+    <!-- Firebase Compat Libraries (Bypasses local file blocking) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="../../Data/firebase.js"></script>
+    <script src="../../Data/repositories.js"></script>
+    <script src="../../Business/core.js"></script>
+    <script src="../../Business/auth.js"></script>
+    <script src="../../Business/requests.js"></script>
+    <script src="../../Business/users.js"></script>
+    <script src="../js/script.js"></script>
+
+    <!-- AOS (Animate On Scroll) -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      window.addEventListener("load", () => {
+        const prefersReducedMotion = () =>
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ------------------------------------------------------------
+           1. Tag the elements that script.js renders so AOS can animate them
+           ------------------------------------------------------------ */
+        const tagServiceGrid = () => {
+          document.querySelectorAll("#service-grid > *").forEach((el, i) => {
+            if (el.hasAttribute("data-aos")) return;
+            el.setAttribute("data-aos", "fade-up");
+            el.setAttribute("data-aos-delay", String((i % 3) * 100));
+          });
+        };
+
+        const tagSteps = () => {
+          document.querySelectorAll("#steps > *").forEach((el, i) => {
+            if (el.hasAttribute("data-aos")) return;
+            el.setAttribute("data-aos", "fade-up");
+            el.setAttribute("data-aos-delay", String(i * 120));
+          });
+        };
+
+        const quickResults = document.getElementById("quick-results");
+        const tagQuickResults = () => {
+          if (!quickResults) return;
+          Array.from(quickResults.children).forEach((el, i) => {
+            if (el.hasAttribute("data-aos")) return;
+            el.setAttribute("data-aos", "fade-up");
+            el.setAttribute("data-aos-delay", String(Math.min(i, 8) * 60 + 300));
+            el.setAttribute("data-aos-duration", "600");
+            el.setAttribute("data-aos-anchor-placement", "top-bottom");
+          });
+        };
+
+        tagServiceGrid();
+        tagSteps();
+        tagQuickResults();
+
+        /* ------------------------------------------------------------
+           2. Re-tag whenever script.js re-renders a list
+           ------------------------------------------------------------ */
+        const observeAndTag = (el, tagFn) => {
+          if (!el) return;
+          new MutationObserver(() => {
+            tagFn();
+            if (window.AOS) AOS.refreshHard();
+          }).observe(el, { childList: true });
+        };
+
+        observeAndTag(quickResults, tagQuickResults);
+        observeAndTag(document.getElementById("service-grid"), tagServiceGrid);
+        observeAndTag(document.getElementById("steps"), tagSteps);
+
+        /* ------------------------------------------------------------
+           3. Init AOS
+           ------------------------------------------------------------ */
+        AOS.init({
+          duration: 700,
+          easing: "ease-out-back",
+          once: false,   // replay every time the element scrolls into view
+          mirror: true,  // also animate when scrolling back up past an element
+          offset: 80,
+          // Respect users who prefer reduced motion
+          disable: () => prefersReducedMotion(),
+        });
+
+        /* ------------------------------------------------------------
+           4. Replay the fade when Services / How It Works / About Us
+              are clicked (works even if that section is already in view)
+           ------------------------------------------------------------ */
+
+        // Calls back once the page has stopped scrolling (or after a max wait)
+        let replayToken = 0; // cancels older pending replays
+
+        const onScrollSettled = (callback, token, maxWait = 1800) => {
+          let lastY = window.scrollY;
+          let stableFrames = 0;
+          const start = performance.now();
+
+          const check = () => {
+            if (token !== replayToken) return; // a newer click took over
+
+            const y = window.scrollY;
+            stableFrames = Math.abs(y - lastY) < 1 ? stableFrames + 1 : 0;
+            lastY = y;
+
+            if (stableFrames >= 12 || performance.now() - start > maxWait) {
+              callback();
+            } else {
+              requestAnimationFrame(check);
+            }
+          };
+          requestAnimationFrame(check);
+        };
+
+        const replayFade = (target) => {
+          if (prefersReducedMotion()) return;
+
+          const section =
+            typeof target === "string" ? document.getElementById(target) : target;
+          if (!section) return;
+
+          const token = ++replayToken;
+          const items = section.querySelectorAll("[data-aos]");
+
+          // Slower fade for replays (change 1200 to taste: 1000, 1500, 2000...)
+          items.forEach((el) => {
+            el.setAttribute("data-aos-duration", "1200");
+            el.classList.remove("aos-animate");
+            el.setAttribute("data-aos-easing", "ease-out-back");
+          });
+
+          onScrollSettled(() => {
+            void section.offsetHeight; // force reflow so the transition restarts
+            setTimeout(() => {
+              if (token !== replayToken) return;
+              items.forEach((el) => el.classList.add("aos-animate"));
+            }, 150);
+          }, token);
+        };
+
+        // Desktop nav, mobile nav, and the "Explore Services" hero button
+        document.querySelectorAll("[data-scroll]").forEach((btn) => {
+          btn.addEventListener("click", () => replayFade(btn.dataset.scroll));
+        });
+
+        // "BA Connects" logo (top of the page): replay the hero fade
+        const brandHome = document.getElementById("brand-home");
+        if (brandHome) {
+          brandHome.addEventListener("click", () => {
+            replayFade(document.querySelector(".hero"));
+          });
+        }
+      });
+    </script>
+    <script>
+  (() => {
+    const navButtons = document.querySelectorAll(
+      ".desktop-nav button[data-scroll], .mobile-nav button[data-scroll]"
+    );
+    const sections = ["services", "how-it-works", "about"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    let lockUntil = 0;
+
+    const setActive = (id) => {
+      navButtons.forEach((b) => {
+        const on = b.dataset.scroll === id;
+        b.classList.toggle("active", on);
+        if (on) b.setAttribute("aria-current", "location");
+        else b.removeAttribute("aria-current");
+      });
+    };
+
+    // figure out which section you're in while scrolling
+    const update = () => {
+      if (performance.now() < lockUntil) return;
+      const line = window.innerHeight * 0.35;
+      let current = null; // null = hero, nothing glows
+      sections.forEach((s) => {
+        if (s.getBoundingClientRect().top <= line) current = s.id;
+      });
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) current = sections[sections.length - 1].id;
+      setActive(current);
+    };
+
+    // clicking sets the glow immediately and ignores scroll updates
+    // until the smooth scroll finishes (no flicker through other sections)
+    document.querySelectorAll("[data-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActive(btn.dataset.scroll);
+        lockUntil = performance.now() + 1200;
+        setTimeout(update, 1250);
+      });
+    });
+
+    // clicking the logo clears the glow (back to the hero)
+    document.getElementById("brand-home")?.addEventListener("click", () => {
+      setActive(null);
+      lockUntil = performance.now() + 1200;
+      setTimeout(update, 1250);
+    });
+
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    }, { passive: true });
+
+    update();
+  })();
+</script>
+  </body>
+</html>

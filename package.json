@@ -1,0 +1,11 @@
+{
+  "name": "ba-connects",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node --watch server/app.js",
+    "check": "node scripts/check-layers.js"
+  },
+  "dependencies": { "express": "^4.19.2" }
+}

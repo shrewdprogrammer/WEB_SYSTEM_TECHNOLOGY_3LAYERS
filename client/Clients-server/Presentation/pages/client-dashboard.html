@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Portal — BA Connects</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============ HEADER: welcome + notification bell ============ -->
+    <header class="site-header">
+      <div class="nav-wrap">
+        <div class="brand" style="cursor:default">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>BA Connects</span><span class="role-pill">Client</span>
+        </div>
+        <div></div>
+        <div class="nav-actions">
+          <span class="welcome-chip" id="welcome-chip"></span>
+          <div id="bell-slot"></div>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode"></button>
+          <div class="user-chip"><span class="avatar" id="user-avatar"></span><span id="user-name"></span></div>
+          <button id="logout-btn" class="secondary-btn compact">Log Out</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabbar" aria-label="Dashboard sections">
+      <div class="tabbar-inner">
+        <button class="tab" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="experts">Expert Directory</button>
+        <button class="tab" data-tab="requests">My Requests</button>
+        <button class="tab" data-tab="workspace">Workspace</button>
+        <button class="tab" data-tab="profile">Profile Settings</button>
+      </div>
+    </nav>
+
+    <main class="container portal-main">
+
+      <!-- ===== OVERVIEW ===== -->
+      <section class="tab-panel" id="tab-overview">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Client Dashboard</p>
+            <h1 id="welcome-text">Loading your workspace…</h1>
+          </div>
+          <button class="primary-btn" data-goto="experts">Browse experts</button>
+        </div>
+        <div id="attention"></div>
+        <div id="completion-card"></div>
+        <div class="stat-grid" id="overview-stats"></div>
+        <div class="two-col">
+          <div class="panel"><h3 class="panel-title">Recent activity</h3><div id="activity"></div></div>
+          <div class="panel">
+            <h3 class="panel-title">Quick actions</h3>
+            <div class="quick-grid">
+              <button class="quick" data-goto="experts">Browse experts<span>Find the right analyst</span></button>
+              <button class="quick" data-goto="requests">View requests<span>Track what you've sent</span></button>
+              <button class="quick" data-goto="workspace">Open workspace<span>Chat &amp; project progress</span></button>
+              <button class="quick" data-goto="requests" data-req-filter="completed">Completed work<span>Delivered projects</span></button>
+              <button class="quick" data-quick="report">Report an issue<span>Flag a problem to admin</span></button>
+              <button class="quick" data-goto="profile">Edit profile<span>Keep your details current</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:20px"><h3 class="panel-title">My reports</h3><div id="my-reports"></div></div>
+      </section>
+
+      <!-- ===== EXPERT DIRECTORY ===== -->
+      <section class="tab-panel" id="tab-experts">
+        <div class="page-head">
+          <div><h2>Expert Directory</h2><p class="sub">Verified Business Analytics professionals, ready to take your request.</p></div>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="expert-search" placeholder="Search by name, skill, or software tool…" aria-label="Search experts" />
+          <select id="expert-sort" aria-label="Sort experts">
+            <option value="rec">Recommended</option>
+            <option value="rating">Highest rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div class="pills" id="expert-tags" aria-label="Filter by service"></div>
+        <div class="result-line" id="expert-count"></div>
+        <div class="expert-grid" id="expert-grid"></div>
+      </section>
+
+      <!-- ===== MY REQUESTS ===== -->
+      <section class="tab-panel" id="tab-requests">
+        <div class="page-head">
+          <div><h2>My Requests</h2><p class="sub">Everything you've sent to experts, and where it stands.</p></div>
+          <button class="primary-btn" data-goto="experts">New request</button>
+        </div>
+        <div class="pills" id="request-pills"></div>
+        <div class="list" id="request-list"></div>
+      </section>
+
+      <!-- ===== WORKSPACE ===== -->
+      <section class="tab-panel" id="tab-workspace">
+        <div class="page-head">
+          <div><h2>Workspace</h2><p class="sub">Follow progress and chat with your expert on each engagement.</p></div>
+        </div>
+        <div id="workspace-root"></div>
+      </section>
+
+      <!-- ===== PROFILE SETTINGS ===== -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="page-head">
+          <div><h2>Profile Settings</h2><p class="sub">Experts see these details when you send a request.</p></div>
+        </div>
+        <div id="profile-banner"></div>
+        <div class="form-card">
+          <div class="profile-head">
+            <span class="avatar" id="pf-avatar"></span>
+            <div><h3 id="pf-name"></h3><p id="pf-role"></p></div>
+          </div>
+          <form id="profile-form" class="pform" novalidate>
+            <div class="form-row">
+              <label class="field" data-field="fullName">Full name
+                <input type="text" name="fullName" maxlength="80" autocomplete="name" />
+                <span class="err"></span>
+              </label>
+              <label class="field">Email address
+                <input type="email" name="email" readonly />
+                <span class="hint">Email can't be changed here.</span>
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field" data-field="phone">Phone number
+                <input type="tel" name="phone" maxlength="20" autocomplete="tel" placeholder="+63 900 000 0000" />
+                <span class="err"></span>
+              </label>
+              <label class="field" data-field="jobRole">Professional role
+                <input type="text" name="jobRole" maxlength="80" placeholder="e.g., Operations Manager" />
+                <span class="err"></span>
+              </label>
+            </div>
+            <fieldset class="fieldset">
+              <legend>Account type</legend>
+              <div class="radio-row">
+                <label class="role-option">
+                  <input type="radio" name="accountType" value="personal" />
+                  <span class="role-card"><strong>Personal</strong><small>Working on your own</small></span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="accountType" value="company" />
+                  <span class="role-card"><strong>Company</strong><small>Requesting for a business</small></span>
+                </label>
+              </div>
+            </fieldset>
+            <div id="company-wrap" hidden>
+              <label class="field" data-field="companyName">Company name
+                <input type="text" name="companyName" maxlength="100" autocomplete="organization" />
+                <span class="err"></span>
+              </label>
+            </div>
+            <button class="primary-btn" type="submit" id="profile-save">Save changes</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+  <script src="../../Data/firebase.js"></script>
+  <script src="../../Data/repositories.js"></script>
+  <script src="../../Business/core.js"></script>
+  <script src="../../Business/auth.js"></script>
+  <script src="../../Business/requests.js"></script>
+  <script src="../../Business/users.js"></script>
+  <script src="../js/portal.js"></script>
+
+  <script>
+    /* =====================================================
+       CLIENT DASHBOARD
+       Live data:
+         users (role == professional)      -> Expert Directory
+         requests (clientId == me)         -> Overview, My Requests, Workspace
+         notifications (userId == me)      -> Activity feed (messages)
+         users/{me}                        -> Profile
+       ===================================================== */
+    const state = { requests: [], experts: [], notes: [], reports: [] };
+    const ui = { tag: "all", reqFilter: "all", wsId: null, formFilled: false };
+    let me = null, myProfile = null, chats = null;
+
+    const STAR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+
+    initPortal({
+      role: "client",
+      onReady(user, profile) {
+        me = user;
+        myProfile = profile;
+        $("#bell-slot").outerHTML = BELL_HTML;
+        initBell(user, profile);
+        chats = chatStore(user, profile, true);
+        updateHeader();
+        watchServices(() => renderExperts());
+
+        S.auth.watchProfile(user.uid, (p) => {
+          myProfile = { ...p, id: user.uid };
+          updateHeader();
+          if (!ui.formFilled) { fillProfileForm(); ui.formFilled = true; }
+          renderProfileMeta();
+          renderOverview();
+        }, fail);
+
+        S.requests.watchForClient(user.uid, (list) => {
+          state.requests = list;
+          renderOverview(); renderRequests(); renderWorkspace();
+        }, fail);
+
+        S.profiles.watchProfessionals((list) => {
+          state.experts = list;
+          renderExperts(); renderRequests();
+        }, fail);
+
+        watchMyReports(user.uid, (list) => { state.reports = list; renderOverview(); });
+
+        S.notifications.watchMine(user.uid, (list) => {
+          state.notes = list;
+          renderOverview();
+        }, () => {});
+      }
+    });
+
+    /* ---------- helpers ---------- */
+    const listFrom = S.listFrom;
+    const expSkills = (e) => [...listFrom(e.skills), ...listFrom(e.tools)];
+    const expServices = (e) => listFrom(e.services);
+    const expertOf = (id) => state.experts.find((e) => e.id === id);
+    const stageOf = S.requests.stageOf;
+
+    function updateHeader() {
+      const name = myProfile?.fullName || "Client";
+      $("#welcome-chip").innerHTML = `Welcome back, <b>${esc(name.split(" ")[0])}</b>`;
+      $("#welcome-text").textContent = `Welcome, ${name}`;
+      $("#user-name").textContent = name;
+      $("#user-avatar").textContent = initials(name);
+    }
+
+    /* ---------- OVERVIEW ---------- */
+    const profileFields = (p = myProfile || {}) => S.profiles.clientFields(p);
+
+    function renderOverview() {
+      if (!myProfile) return;
+      const { pct, missing } = completion(profileFields());
+      $("#completion-card").innerHTML = pct < 100 ? `
+        <div class="completion">
+          <div class="completion-top">
+            <div><h3>Complete your profile</h3><p>A complete profile helps experts understand your needs and respond faster.</p></div>
+            <span class="pct">${pct}%</span>
+          </div>
+          ${progressHtml(pct)}
+          <div class="missing-list">${missing.map((m) => `<span class="tag">${esc(m)}</span>`).join("")}</div>
+          <div><button class="primary-btn sm" data-goto="profile">Complete profile</button></div>
+        </div>` : "";
+
+      const r = state.requests;
+      const count = (fn) => r.filter(fn).length;
+      $("#attention").innerHTML = attentionHtml(r, myProfile);
+      $("#my-reports").innerHTML = myReportsHtml(state.reports);
+      $("#overview-stats").innerHTML = `
+        <div class="stat-card" data-goto="requests" data-req-filter="all" tabindex="0"><div class="label">Sent</div><div class="value">${r.length}</div><div class="hint">Total requests</div></div>
+        <div class="stat-card" data-goto="requests" data-req-filter="pending" tabindex="0"><div class="label">Pending</div><div class="value">${count((x) => x.status === "pending")}</div><div class="hint">Awaiting a reply</div></div>
+        <div class="stat-card" data-goto="workspace" tabindex="0"><div class="label">Active</div><div class="value">${count((x) => x.status === "accepted")}</div><div class="hint">Open workspace</div></div>
+        <div class="stat-card" data-goto="requests" data-req-filter="completed" tabindex="0"><div class="label">Completed</div><div class="value">${count((x) => x.status === "completed")}</div><div class="hint">Delivered projects</div></div>`;
+
+      const events = [
+        ...requestEvents(r, "client"),
+        ...state.notes.filter((n) => n.type === "message")
+          .map((n) => ({ t: millis(n.createdAt), text: n.text, sub: "New message" }))
+      ];
+      $("#activity").innerHTML = feedHtml(events, "No activity yet. Send your first request to an expert to get started.");
+    }
+
+    /* ---------- EXPERT DIRECTORY ---------- */
+    function filteredExperts() {
+      return S.profiles.searchExperts(state.experts, { q: $("#expert-search").value, tag: ui.tag, sort: $("#expert-sort").value });
+    }
+
+    function expertCard(e) {
+      const rating = Number(e.rating)
+        ? `<span class="rating">${STAR}${Number(e.rating).toFixed(1)}${e.reviewCount ? ` <small style="font-weight:500;color:var(--muted)">(${Number(e.reviewCount)})</small>` : ""}</span>`
+        : `<span class="rating new">New</span>`;
+      const badges = [
+        `<span class="badge ok">Verified</span>`,
+        badge(e.availability === "busy" ? "busy" : "available"),
+        Number(e.experience) >= 5 ? `<span class="badge info">${Number(e.experience)}+ yrs</span>` : ""
+      ].join("");
+      const chips = expSkills(e).slice(0, 5).map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+      return `
+        <article class="expert">
+          <div class="expert-top">
+            <span class="avatar lg">${esc(initials(e.fullName))}</span>
+            <div><h3>${esc(e.fullName)}</h3><div class="headline">${esc(e.headline || "Business Analytics professional")}</div></div>
+          </div>
+          <div class="badges">${rating}${badges}</div>
+          ${e.bio ? `<p class="bio">${esc(e.bio)}</p>` : ""}
+          ${chips ? `<div class="chips">${chips}</div>` : ""}
+          <div class="expert-foot">
+            <span>${e.hourlyRate ? `<b>${money(e.hourlyRate)}</b> / hr` : "Rate on request"}</span>
+            <button class="primary-btn sm" data-request="${esc(e.id)}">Send request</button>
+          </div>
+        </article>`;
+    }
+
+    function renderExperts() {
+      const tagNames = ["All", ...SERVICES];
+      $("#expert-tags").innerHTML = tagNames.map((t) => {
+        const val = t === "All" ? "all" : t;
+        return `<button class="pill ${ui.tag.toLowerCase() === val.toLowerCase() ? "active" : ""}" data-tag="${esc(val)}">${esc(t)}</button>`;
+      }).join("");
+
+      const list = filteredExperts();
+      $("#expert-count").innerHTML = `<span>Showing <b>${list.length}</b> of ${state.experts.length} ${state.experts.length === 1 ? "expert" : "experts"}</span>`;
+
+      $("#expert-grid").innerHTML = list.length
+        ? list.map(expertCard).join("")
+        : `<div class="empty" style="grid-column:1/-1">
+             <strong>${state.experts.length ? "No experts match your search" : "No verified experts yet"}</strong>
+             ${state.experts.length ? "Try different keywords or clear your filters." : "Check back soon — new professionals are being verified."}
+             ${state.experts.length ? `<br><br><button class="secondary-btn sm" data-reset-experts>Reset filters</button>` : ""}
+           </div>`;
+    }
+    $("#expert-search").addEventListener("input", renderExperts);
+    $("#expert-sort").addEventListener("change", renderExperts);
+
+    function openRequestModal(id) {
+      const e = expertOf(id);
+      if (!e) return;
+      const services = expServices(e).length ? expServices(e) : SERVICES;
+      const body = openModal({
+        eyebrow: "Send request",
+        title: `Request ${e.fullName}`,
+        wide: true,
+        body: `
+          <p class="modal-sub">${esc(e.headline || "Business Analytics professional")}${e.availability === "busy" ? " · currently busy, so replies may take longer" : ""}</p>
+          <form id="request-form">
+            <label>Project title
+              <input type="text" name="title" required maxlength="120" placeholder="e.g., Sales dashboard in Power BI" />
+            </label>
+            <label>Service needed
+              <select name="service" required>${services.map((s) => `<option>${esc(s)}</option>`).join("")}</select>
+            </label>
+            <label>Message to the expert
+              <textarea name="message" rows="5" required minlength="10" maxlength="2000" placeholder="What are your goals? What data and tools do you have?"></textarea>
+            </label>
+            <button class="primary-btn" type="submit">Send request</button>
+          </form>`
+      });
+      $("#request-form", body).addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const title = fd.get("title").toString().trim();
+        try {
+          await withBusy($("button[type=submit]", ev.target), "Sending…", () =>
+            S.requests.create({
+              client: { ...myProfile, email: myProfile.email || me.email || "" }, clientUid: me.uid, expert: e,
+              title, service: fd.get("service"), message: fd.get("message").toString()
+            }));
+          closeModal();
+          showTab("requests");
+          toast(`Request sent to ${e.fullName}.`);
+        } catch (err) { fail(err); }
+      });
+    }
+
+    /* ---------- MY REQUESTS ---------- */
+    const REQ_FILTERS = [["all", "All"], ["pending", "Pending"], ["active", "Active"], ["completed", "Completed"], ["cancelled", "Cancelled"]];
+    const reqGroup = (r) => (r.status === "accepted" ? "active" : r.status);
+
+    function requestCard(r) {
+      const pro = expertOf(r.professionalId);
+      const st = r.status === "accepted" ? "active" : r.status;
+      let progress = "";
+      if (r.status === "accepted" || r.status === "completed") progress = stepperHtml(stageOf(r)) + dissolveNoticeHtml(r, myProfile);
+      else if (r.status === "cancelled") progress = cancelledNoticeHtml(r, myProfile);
+      else if (r.status === "pending") progress = `<div class="notice">Waiting for <b>${esc(r.professionalName)}</b> to respond. You'll be notified as soon as they do.</div>`;
+      else if (r.status === "declined") progress = `<div class="notice bad"><b>${esc(r.professionalName)}</b> declined this request.${r.declineNote ? ` Note: “${esc(r.declineNote)}”` : ""}</div>`;
+      else if (r.status === "withdrawn") progress = `<div class="notice">You withdrew this request.</div>`;
+
+      const actions = [];
+      if (r.status === "pending") actions.push(`<button class="secondary-btn sm danger" data-act="withdraw" data-id="${esc(r.id)}">Withdraw</button>`);
+      if (r.status === "accepted") actions.push(`<button class="secondary-btn sm danger" data-act="report" data-id="${esc(r.id)}">Report an issue</button>`);
+      { const dz = dissolveActionsHtml(r, myProfile); if (dz) actions.push(dz); }
+      if (r.status === "accepted" || r.status === "completed") actions.push(`<button class="primary-btn sm" data-ws="${esc(r.id)}">Open workspace</button>`);
+
+      return `
+        <article class="item">
+          <div class="item-top">
+            <div><div class="item-tags"><span class="tag">${esc(r.service)}</span>${badge(st)}${cancelTagHtml(r)}</div><h3>${esc(r.title)}</h3></div>
+            <div class="meta"><span>Sent <b>${fmtDate(r.createdAt)}</b></span></div>
+          </div>
+          <p>${esc(r.message)}</p>
+          <div class="meta">
+            <span>Professional <b>${esc(r.professionalName)}</b></span>
+            ${(pro?.headline || r.professionalHeadline) ? `<span>${esc(pro?.headline || r.professionalHeadline)}</span>` : ""}
+            ${pro?.email ? `<span>Contact <b>${esc(pro.email)}</b></span>` : ""}
+            ${r.acceptedAt ? `<span>Accepted <b>${fmtDate(r.acceptedAt)}</b></span>` : ""}
+          </div>
+          ${progress}
+          ${actions.length ? `<div class="item-foot"><span></span><div class="actions">${actions.join("")}</div></div>` : ""}
+        </article>`;
+    }
+
+    function renderRequests() {
+      $("#request-pills").innerHTML = REQ_FILTERS.map(([key, label]) => {
+        const n = key === "all" ? state.requests.length : state.requests.filter((r) => reqGroup(r) === key).length;
+        return `<button class="pill ${ui.reqFilter === key ? "active" : ""}" data-req-filter="${key}">${label} <small>${n}</small></button>`;
+      }).join("");
+
+      const list = state.requests.filter((r) => ui.reqFilter === "all" || reqGroup(r) === ui.reqFilter);
+      $("#request-list").innerHTML = list.length
+        ? list.map(requestCard).join("")
+        : state.requests.length
+          ? `<div class="empty"><strong>No ${ui.reqFilter} requests</strong>Requests with this status will appear here.</div>`
+          : `<div class="empty"><strong>You haven't sent any requests yet</strong>Browse our verified experts and send your first request.<br><br>
+               <button class="primary-btn sm" data-goto="experts">Browse the expert directory</button></div>`;
+    }
+
+    async function withdrawRequest(id, btn) {
+      const r = state.requests.find((x) => x.id === id);
+      if (!r) return;
+      if (!(await confirmDialog({
+        title: "Withdraw this request?",
+        message: `${r.professionalName} will be notified and the request will be closed. You can send a new one later.`,
+        confirmLabel: "Withdraw request", icon: "warn"
+      }))) return;
+      try {
+        await withBusy(btn, "…", () => S.requests.withdraw(r, myProfile));
+        toast("Request withdrawn.");
+      } catch (err) { fail(err); }
+    }
+
+    /* ---------- WORKSPACE ---------- */
+    function renderWorkspace() {
+      const root = $("#workspace-root");
+      const list = state.requests.filter((r) => ["accepted", "completed"].includes(r.status));
+      if (!list.length) {
+        chats.mount(root, []);
+        root.innerHTML = `<div class="empty"><strong>No active workspaces yet</strong>When an expert accepts your request, your project workspace opens here.<br><br>
+          <button class="secondary-btn sm" data-goto="requests">View my requests</button></div>`;
+        return;
+      }
+      if (!list.some((r) => r.id === ui.wsId)) ui.wsId = list[0].id;
+      const r = list.find((x) => x.id === ui.wsId);
+      const pro = expertOf(r.professionalId);
+
+      root.innerHTML = `
+        <div class="proj-switch" role="tablist" aria-label="Your projects">
+          ${list.map((p) => `<button class="pill ${p.id === ui.wsId ? "active" : ""}" role="tab" aria-selected="${p.id === ui.wsId}" data-ws="${esc(p.id)}"><span>${esc(p.title)}</span></button>`).join("")}
+        </div>
+        <div class="ws-head">
+          <div class="item-tags"><span class="tag">${esc(r.service)}</span>${badge(r.status === "completed" ? "completed" : "active")}</div>
+          <h2>${esc(r.title)}</h2>
+          <div class="meta" style="margin-top:10px">
+            <span>Expert <b>${esc(r.professionalName)}</b></span>
+            ${(pro?.headline || r.professionalHeadline) ? `<span>${esc(pro?.headline || r.professionalHeadline)}</span>` : ""}
+            ${r.acceptedAt ? `<span>Started <b>${fmtDate(r.acceptedAt)}</b></span>` : ""}
+          </div>
+          ${stepperHtml(stageOf(r))}
+          ${dissolveNoticeHtml(r, myProfile)}
+          ${r.status === "accepted" ? `<div class="actions" style="margin-top:12px">${dissolveActionsHtml(r, myProfile)}</div>` : ""}
+        </div>
+        <div data-chat="${esc(r.id)}"></div>`;
+      chats.mount(root, [r]);
+    }
+
+    /* ---------- PROFILE SETTINGS ---------- */
+    function toggleCompany() {
+      const company = $("#profile-form input[name=accountType]:checked")?.value === "company";
+      $("#company-wrap").hidden = !company;
+    }
+
+    function fillProfileForm() {
+      const f = $("#profile-form");
+      f.fullName.value = myProfile.fullName || "";
+      f.email.value = myProfile.email || me.email || "";
+      f.phone.value = myProfile.phone || "";
+      f.jobRole.value = myProfile.jobRole || "";
+      f.companyName.value = myProfile.companyName || "";
+      const type = myProfile.accountType || "personal";
+      $$("input[name=accountType]", f).forEach((r) => (r.checked = r.value === type));
+      toggleCompany();
+    }
+
+    function renderProfileMeta() {
+      const p = myProfile;
+      const { pct, missing } = completion(profileFields(p));
+      $("#pf-avatar").textContent = initials(p.fullName);
+      $("#pf-name").textContent = p.fullName || "Your name";
+      $("#pf-role").textContent = `Client · ${p.accountType === "company" ? "Company account" : "Personal account"}`;
+      $("#profile-banner").innerHTML = pct < 100
+        ? `<div class="banner" role="alert"><div><b>Action required:</b> your profile is ${pct}% complete. Please add: ${missing.map(esc).join(", ")}.</div></div>`
+        : `<div class="banner ok"><div><b>All set.</b> Your profile is complete.</div></div>`;
+    }
+
+    $$("#profile-form input[name=accountType]").forEach((r) => r.addEventListener("change", toggleCompany));
+
+    function validateProfile(form) {
+      const fd = new FormData(form);
+      const v = {};
+      ["fullName", "phone", "jobRole", "accountType", "companyName"].forEach((k) => (v[k] = String(fd.get(k) || "").trim()));
+      const { ok, errors } = S.profiles.validateClient(v);
+      $$(".field[data-field]", form).forEach((f) => {
+        const msg = errors[f.dataset.field];
+        f.classList.toggle("invalid", !!msg);
+        $(".err", f).textContent = msg || "";
+      });
+      return { ok, v };
+    }
+
+    $("#profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { ok, v } = validateProfile(e.target);
+      if (!ok) { toast("Please fix the highlighted fields."); $(".field.invalid input", e.target)?.focus(); return; }
+      try {
+        await withBusy($("#profile-save"), "Saving…", () => S.profiles.saveClient(me.uid, v));
+        toast("Profile saved.");
+      } catch (err) { fail(err); }
+    });
+
+    /* ---------- CLICK ROUTER ---------- */
+    document.addEventListener("click", (e) => {
+      const t = e.target;
+      const tag = t.closest("[data-tag]");
+      if (tag) { ui.tag = tag.dataset.tag; return renderExperts(); }
+      if (t.closest("[data-reset-experts]")) {
+        ui.tag = "all"; $("#expert-search").value = ""; $("#expert-sort").value = "rec"; return renderExperts();
+      }
+      const req = t.closest("[data-request]");
+      if (req) return openRequestModal(req.dataset.request);
+      const rf = t.closest("[data-req-filter]");
+      if (rf) { ui.reqFilter = rf.dataset.reqFilter; return renderRequests(); }
+      const ws = t.closest("[data-ws]");
+      if (ws) { ui.wsId = ws.dataset.ws; renderWorkspace(); showTab("workspace"); return; }
+      if (t.closest("[data-quick=report]")) return openReportPickerFor(state.requests, myProfile);
+      const btn = t.closest("[data-act]");
+      if (!btn) return;
+      const { act, id } = btn.dataset;
+      if (act === "withdraw") withdrawRequest(id, btn);
+      if (act === "report") openDisputeModal(state.requests.find((r) => r.id === id), myProfile);
+    });
+  </script>
+</body>
+</html>
