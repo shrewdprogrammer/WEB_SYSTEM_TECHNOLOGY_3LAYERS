@@ -7,6 +7,59 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/portal.css">
+  <style>
+    /* ---------- Pie chart (admin overview) ---------- */
+    .pie-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 8px 0;
+    }
+
+    .pie {
+      flex: none;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--border);
+    }
+
+    .pie-legend {
+      display: grid;
+      gap: 10px;
+      min-width: 260px;
+      max-width: 420px;
+      flex: 1;
+    }
+
+    .pie-legend li {
+      display: grid;
+      grid-template-columns: 12px 1fr auto 44px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .pie-legend i {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .pie-legend span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pie-legend small {
+      color: var(--muted);
+      text-align: right;
+    }
+  </style>
 </head>
 <body class="admin">
   <div class="app-shell">
@@ -83,6 +136,10 @@
             <div class="panel"><h3 class="panel-title">Service demand breakdown</h3><div class="bars" id="demand"></div></div>
           </div>
           <div class="panel"><h3 class="panel-title">Recent system activity</h3><div class="audit-list" id="recent-activity"></div></div>
+          <div class="panel" style="margin-top:14px">
+            <h3 class="panel-title">Service demand share</h3>
+            <div class="pie-wrap" id="demand-pie"></div>
+          </div>
         </section>
 
         <!-- ===== 2. USERS ===== -->
@@ -308,12 +365,42 @@
       $("#demand").innerHTML = rows.length
         ? rows.map(([name, n]) => `<div class="bar-row"><span title="${esc(name)}">${esc(name)}</span><div class="bar-track"><i style="width:${Math.round((n / max) * 100)}%"></i></div><b>${n}</b></div>`).join("")
         : `<p class="modal-sub">No requests yet.</p>`;
+      renderDemandPie(rows);
 
       $("#recent-activity").innerHTML = state.logs.length
         ? state.logs.slice(0, 8).map(auditRow).join("")
         : `<p class="modal-sub">No activity recorded yet.</p>`;
     }
     const auditRow = (l) => `<div class="audit-row"><span class="feed-dot" style="margin-top:6px"></span><div>${esc(l.text)}<small>${esc(l.actorName || "System")} · ${esc(l.type || "event")}</small></div><small>${dt(l.createdAt)}</small></div>`;
+
+    /* Pie chart: service demand share (pure CSS conic-gradient, no library) */
+    const PIE_COLORS = ["#6f8f86", "#b7794b", "#3b6ea5", "#a8693b", "#8eb5a9", "#b0443a", "#7a6fa8", "#c9a94b"];
+
+    function renderDemandPie(rows) {
+      const root = $("#demand-pie");
+      if (!rows.length) { root.innerHTML = `<p class="modal-sub">No requests yet.</p>`; return; }
+
+      const total = rows.reduce((t, [, n]) => t + n, 0);
+      let acc = 0;
+      const stops = rows.map(([, n], i) => {
+        const start = (acc / total) * 100;
+        acc += n;
+        return `${PIE_COLORS[i % PIE_COLORS.length]} ${start}% ${(acc / total) * 100}%`;
+      });
+
+      const legend = rows.map(([name, n], i) => `
+        <li>
+          <i style="background:${PIE_COLORS[i % PIE_COLORS.length]}"></i>
+          <span title="${esc(name)}">${esc(name)}</span>
+          <b>${n}</b>
+          <small>${Math.round((n / total) * 100)}%</small>
+        </li>`).join("");
+
+      root.innerHTML = `
+        <div class="pie" role="img" aria-label="Service demand pie chart"
+             style="background:conic-gradient(${stops.join(",")})"></div>
+        <ul class="pie-legend">${legend}</ul>`;
+    }
 
     /* ---------- 2. USERS ---------- */
     function renderUsers() {
